@@ -544,19 +544,19 @@ function printAttendanceReport(mode,value){
  w.document.open();w.document.write(`<!doctype html><html lang="th"><head><meta charset="utf-8"><title>${title}</title><style>@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap');
 @page{size:A4 portrait;margin:7mm}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
-body{font-family:'Sarabun','TH Sarabun New','Noto Sans Thai',Tahoma,sans-serif;color:#202020;font-size:11pt;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff}
-.print-sheet{width:100%;margin:0 auto}
-.topbar{min-height:10mm;background:#f2d96d;border:1px solid #777;text-align:center;font-weight:700;font-size:17pt;line-height:1.25;padding:1.4mm 1mm}
+body{font-family:'Sarabun','TH Sarabun New','Noto Sans Thai',Tahoma,sans-serif;color:#202020;font-size:11pt;line-height:1.28;-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff}
+.print-sheet{width:100%;margin:0 auto;min-height:283mm;display:flex;flex-direction:column}
+.topbar{min-height:10mm;background:#f2d96d;border:1px solid #777;text-align:center;font-weight:700;font-size:17pt;line-height:1.25;padding:1.5mm 1mm}
 .schoolhead{display:grid;grid-template-columns:15mm 1fr 12mm;align-items:center;border:1px solid #777;border-top:0;padding:1.5mm 2mm;min-height:17mm;text-align:center}
-.schoolhead img{width:13mm;height:13mm;object-fit:contain}.schoolhead h1{font-size:17pt;line-height:1.25;margin:0 0 1mm;font-weight:700;color:#202020}.schoolhead .meta{font-size:11.5pt;line-height:1.4}.backmark{font-size:18pt;color:#bd7469;border:1px solid #bd7469;border-radius:50%;width:8mm;height:8mm;display:flex;align-items:center;justify-content:center;margin:auto}
-.term{border:1px solid #777;border-top:0;text-align:center;font-weight:700;font-size:13pt;line-height:1.25;padding:1.8mm;background:#f6f3e8}
-.period{border:1px solid #777;border-top:0;text-align:center;font-weight:700;font-size:13pt;line-height:1.25;padding:1.8mm;background:#d9eeee}
-p{margin:2.5mm 0}
-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:3.5mm 0;font-size:10.5pt;page-break-inside:auto}
+.schoolhead img{width:12mm;height:12mm;object-fit:contain}.schoolhead h1{font-size:16pt;line-height:1.2;margin:0 0 .8mm;font-weight:700;color:#202020}.schoolhead .meta{font-size:10.5pt;line-height:1.3}.backmark{font-size:18pt;color:#bd7469;border:1px solid #bd7469;border-radius:50%;width:8mm;height:8mm;display:flex;align-items:center;justify-content:center;margin:auto}
+.term{border:1px solid #777;border-top:0;text-align:center;font-weight:700;font-size:12pt;line-height:1.25;padding:1.5mm;background:#f6f3e8}
+.period{border:1px solid #777;border-top:0;text-align:center;font-weight:700;font-size:12pt;line-height:1.25;padding:1.5mm;background:#d9eeee}
+p{margin:2mm 0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:3mm 0;font-size:9.5pt;page-break-inside:auto}
 thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}
-th,td{border:1px solid #626262;padding:1.8mm 1mm;text-align:center;vertical-align:middle;line-height:1.22}
+th,td{border:1px solid #626262;padding:1.25mm .8mm;text-align:center;vertical-align:middle;line-height:1.2}
 th{background:#d9eeee!important;color:#202020;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.attendance-summary-table td:nth-child(2){text-align:left;white-space:nowrap;overflow:hidden;text-overflow:clip;font-size:9.5pt;padding-left:1.5mm}
+.attendance-summary-table td:nth-child(2){text-align:left;white-space:nowrap;overflow:hidden;text-overflow:clip;font-size:9pt;padding-left:1.2mm}
 .attendance-summary-table th:nth-child(2){background:#f4dfbd!important}
 .attendance-summary-table th:nth-child(3){background:#d9eeee!important}
 .attendance-summary-table tbody tr:nth-child(even){background:#fbf8f1}
@@ -566,17 +566,17 @@ th{background:#d9eeee!important;color:#202020;font-weight:700;-webkit-print-colo
 .attendance-summary-table td:nth-child(7){background:#f8e2dd}
 .attendance-summary-table td:nth-child(8){background:#eee8f5}
 .attendance-summary-table td:nth-child(9){background:#e5eff0}
-.summary-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2mm;margin:4mm 0 2mm;break-inside:avoid;page-break-inside:avoid}.summary-grid.daily-summary{grid-template-columns:repeat(4,minmax(0,1fr))}
-.summary-card{border:1px solid #9a9a9a;border-radius:2mm;padding:2.2mm 1mm;text-align:center;line-height:1.2}
-.summary-card span{display:block;font-size:9pt;font-weight:600}
+.summary-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2.2mm;margin:4mm 0 2mm;break-inside:avoid;page-break-inside:avoid}.summary-grid.daily-summary{grid-template-columns:repeat(4,minmax(0,1fr))}
+.summary-card{border:1px solid #9a9a9a;border-radius:2mm;padding:2.5mm 1.2mm;text-align:center;line-height:1.2}
+.summary-card span{display:block;font-size:9.5pt;font-weight:600}
 .summary-card b{display:block;font-size:16pt;line-height:1.2;margin-top:1mm}
 .summary-card.total{background:#f4dfbd}.summary-card.present{background:#dcebc9}.summary-card.sick{background:#fff0bd}.summary-card.leave{background:#d9edf0}.summary-card.absent{background:#f4d9d2}.summary-card.pending{background:#e9e1f2}
 .daily-summary{grid-template-columns:repeat(5,minmax(0,1fr))}
-.note{font-size:9.5pt;color:#4d4d4d;margin-top:1.5mm;line-height:1.2;break-before:avoid-page;page-break-before:avoid}.muted{font-size:9.5pt;color:#4d4d4d;margin-top:1.5mm;line-height:1.25;break-before:avoid-page;page-break-before:avoid}
-.signatures{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:4mm;margin-bottom:0;break-inside:avoid-page;page-break-inside:avoid;break-before:avoid-page;page-break-before:avoid;font-size:10.8pt;line-height:1.25;text-align:center}.signatures .sign{break-inside:avoid;page-break-inside:avoid}
-.sign{text-align:center}.sign p{margin:2mm 0}
-@media screen{body{background:#e9ece8;padding:10px}.print-sheet{max-width:210mm;min-height:297mm;padding:5mm;background:#fff;box-shadow:0 2px 12px #0002}}
-@media print{body{background:#fff}.print-sheet{padding:0;box-shadow:none}button{display:none!important}.signatures{break-before:avoid-page!important;page-break-before:avoid!important;break-inside:avoid-page!important;page-break-inside:avoid!important}}
+.note{font-size:9pt;color:#4d4d4d;margin-top:2mm;line-height:1.25;break-before:avoid-page;page-break-before:avoid}.muted{font-size:9pt;color:#4d4d4d;margin-top:2mm;line-height:1.25;break-before:avoid-page;page-break-before:avoid}
+.signatures{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:auto;margin-bottom:1mm;padding-top:7mm;break-inside:avoid-page;page-break-inside:avoid;break-before:avoid-page;page-break-before:avoid;font-size:10.5pt;line-height:1.3;text-align:center}.signatures .sign{break-inside:avoid;page-break-inside:avoid}
+.sign{text-align:center}.sign p{margin:1.5mm 0}
+@media screen{body{background:#e9ece8;padding:10px}.print-sheet{max-width:210mm;min-height:283mm;padding:5mm;background:#fff;box-shadow:0 2px 12px #0002}}
+@media print{html,body{width:100%;height:auto;overflow:visible}body{background:#fff}.print-sheet{padding:0;box-shadow:none;min-height:283mm}.attendance-summary-table{margin-bottom:1mm}.attendance-summary-table thead{display:table-header-group}.attendance-summary-table tr{break-inside:avoid;page-break-inside:avoid}.summary-grid,.signatures,.muted{break-inside:avoid-page!important;page-break-inside:avoid!important;break-before:avoid-page!important;page-break-before:avoid!important}button{display:none!important}}
 </style></head><body><main class="print-sheet"><div class="topbar">แบบบันทึกผลการเรียนและการมาเรียน</div><div class="schoolhead"><img src="${logoSrc}" alt="ตราโรงเรียน"><div><h1>${title}</h1><div class="meta">โรงเรียนชุมชนวัดบรมธาตุ · รายวิชา ${esc(d.subject||'ภาษาไทย')} · ชั้น ${esc(activeClass)}</div></div><div class="backmark">‹</div></div><div class="term">ปีการศึกษา ${esc(d.schoolYear)}</div><div class="period">${period}</div>${dailyBody}<div class="signatures"><div class="sign"><p>ลงชื่อ ................................................</p><p>(นางมินตรา เมืองก้อน)</p><p>ครูผู้สอน</p><p>วันที่ ........../........../..........</p></div><div class="sign"><p>ลงชื่อ ................................................</p><p>(นายกิตติกุล แย้งจันทร์)</p><p>ผู้อำนวยการโรงเรียน</p><p>วันที่ ........../........../..........</p></div></div><p class="muted">จัดทำจากข้อมูลใน MINTRA THAI CLASS · ตรวจสอบปฏิทินโรงเรียนและประกาศวันหยุดราชการก่อนใช้เป็นเอกสารทางการ</p></main><script>window.onload=()=>setTimeout(()=>window.print(),400)<\/script></body></html>`);w.document.close();
 }
 function printOfficialReport(){
@@ -603,14 +603,41 @@ table{width:100%;border-collapse:collapse;margin:3mm 0 4mm;font-size:10.5pt;page
 th,td{border:1px solid #626262;padding:2mm 1.6mm;text-align:left;vertical-align:middle;line-height:1.3}th{background:#d9eeee!important;color:#202020;text-align:center;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}td:first-child,td:nth-child(n+3){text-align:center}
 .signatures{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:4mm;margin-bottom:0;break-inside:avoid-page;page-break-inside:avoid;break-before:avoid-page;page-break-before:avoid;font-size:10.8pt;line-height:1.25}.signatures .sign{break-inside:avoid;page-break-inside:avoid}.sign{text-align:center}.line{margin-bottom:2mm}.muted{font-size:9.5pt;color:#4d4d4d;margin-top:1.5mm;line-height:1.25}.foot{margin-top:2mm;padding-top:1mm;border-top:1px solid #777;font-size:9.5pt;color:#4d4d4d;line-height:1.25}
 @media screen{body{background:#e9ece8;padding:10px}.report-sheet{max-width:210mm;background:#fff;padding:5mm;box-shadow:0 2px 12px #0002}}
-@media print{body{background:#fff}.report-sheet{padding:0;box-shadow:none}button{display:none!important}.signatures{break-before:avoid-page!important;page-break-before:avoid!important;break-inside:avoid-page!important;page-break-inside:avoid!important}}
+@media print{
+ @page{size:A4 portrait;margin:5mm}
+ html,body{width:100%;height:auto;margin:0!important;padding:0!important}
+ body{background:#fff!important;font-size:9.5pt!important;line-height:1.12!important}
+ .report-sheet{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;box-shadow:none!important}
+ .topbar{height:auto!important;min-height:6mm!important;padding:.6mm!important;font-size:12pt!important;line-height:1.1!important}
+ .schoolhead{min-height:12mm!important;padding:.7mm 1mm!important;grid-template-columns:11mm 1fr 8mm!important}
+ .schoolhead img{width:9mm!important;height:9mm!important}
+ .schoolhead h1{font-size:12pt!important;line-height:1.1!important;margin:0!important}
+ .schoolhead .meta{font-size:8.5pt!important;line-height:1.1!important}
+ .backmark{width:6mm!important;height:6mm!important;font-size:13pt!important}
+ .term{font-size:10pt!important;padding:.8mm!important;line-height:1.1!important}
+ h2{font-size:10.5pt!important;line-height:1.1!important;margin:1.8mm 0 1mm!important;padding:.8mm 1.5mm!important;break-after:avoid!important;page-break-after:avoid!important}
+ p{margin:.7mm 0!important}
+ .meta{gap:0 4mm!important;padding:.4mm 1mm!important;font-size:8.7pt!important;line-height:1.1!important}
+ .summary{gap:1mm!important;margin:1.2mm 0!important}
+ .summary div{padding:1mm!important;font-size:8.5pt!important}
+ .summary b{font-size:13pt!important;line-height:1!important}
+ table{margin:1mm 0 1.5mm!important;font-size:8pt!important;line-height:1.05!important;break-inside:auto!important;page-break-inside:auto!important}
+ th,td{padding:.55mm .7mm!important;line-height:1.05!important;font-size:8pt!important}
+ tr{break-inside:avoid!important;page-break-inside:avoid!important}
+ th{font-size:8pt!important}
+ .signatures{margin-top:1.5mm!important;gap:4mm!important;font-size:8.5pt!important;line-height:1.05!important;break-before:avoid-page!important;page-break-before:avoid!important;break-inside:avoid-page!important;page-break-inside:avoid!important}
+ .signatures p{margin:.5mm 0!important}
+ .line{margin-bottom:.5mm!important}
+ .muted,.foot{font-size:7.5pt!important;line-height:1.05!important;margin-top:1mm!important;padding-top:.5mm!important}
+ button{display:none!important}
+}
 </style></head><body><main class="report-sheet">
  <div class="topbar">แบบรายงานผลการจัดการเรียนรู้</div><div class="schoolhead"><img src="${SCHOOL_LOGO_DATA}" alt="ตราสัญลักษณ์โรงเรียน"><div><h1>รายงานผลการจัดการเรียนรู้ · รายวิชาภาษาไทย</h1><div class="meta">โรงเรียนชุมชนวัดบรมธาตุ · ชั้น ${escHtml(activeClass)}</div></div><div class="backmark">‹</div></div><div class="term">ปีการศึกษา ${escHtml(d.schoolYear)}</div>
  <h2>๑. ข้อมูลทั่วไป</h2><div class="meta"><p>ครูผู้สอน: นางมินตรา เมืองก้อน</p><p>รายวิชา: ${escHtml(d.subject||'ภาษาไทย')}</p><p>ระดับชั้น: ${escHtml(activeClass)}</p><p>จำนวนนักเรียน: ${ss.length} คน</p><p>วันที่จัดทำรายงาน: ${new Date().toLocaleDateString('th-TH')}</p><p>ช่วงข้อมูลการเช็กชื่อ: ${dates.length?escHtml(dates[0])+' ถึง '+escHtml(dates[dates.length-1]):'ยังไม่มีข้อมูล'}</p></div>
  <h2>๒. สรุปผลการเข้าเรียน</h2><div class="summary"><div><b>${counts.present}</b>รายการมาเรียน</div><div><b>${counts.late}</b>รายการป่วย</div><div><b>${counts.leave}</b>รายการลา</div><div><b>${counts.absent}</b>รายการขาด</div></div><p class="muted">จำนวนข้างต้นนับตามรายการนักเรียนในแต่ละวันที่มีการบันทึกเช็กชื่อ</p>
  <h2>๓. สรุปผลการส่งงาน</h2>${as.length?`<table><thead><tr><th>ชื่องาน/ภาระงาน</th><th>คะแนนเต็ม</th><th>ส่งแล้ว</th><th>ยังไม่ส่ง</th></tr></thead><tbody>${workRows}</tbody></table>`:'<p>ยังไม่มีรายการงานที่บันทึกในระบบ</p>'}
  <h2>๔. สรุปผลคะแนนรายบุคคล</h2>${ss.length?`<table><thead><tr><th>เลขที่</th><th>ชื่อ-สกุล</th><th>คะแนนรวม</th><th>ร้อยละ</th><th>เกรดโดยประมาณ</th><th>ขาด</th></tr></thead><tbody>${rows}</tbody></table>`:'<p>ยังไม่มีรายชื่อนักเรียนในระบบ</p>'}<p class="muted">หมายเหตุ: คะแนนและเกรดแสดงตามข้อมูลที่ครูบันทึก เกรดเป็นค่าประมาณตามเกณฑ์ที่ตั้งไว้ในระบบ โปรดตรวจสอบเกณฑ์ของโรงเรียนก่อนนำไปใช้เป็นผลการเรียนทางการ</p>
- <h2>๕. ข้อสังเกตและแนวทางพัฒนา</h2><p>............................................................................................................................................................</p><p>............................................................................................................................................................</p><p>............................................................................................................................................................</p>
+ <h2>๕. ข้อสังเกตและแนวทางพัฒนา</h2><p>....................................................................................................................................................................................</p>
  <div class="signatures"><div class="sign"><p class="line">ลงชื่อ ........................................................</p><p>(นางมินตรา เมืองก้อน)</p><p>ครูผู้สอน</p><p>วันที่ ........../........../..........</p></div><div class="sign"><p class="line">ลงชื่อ ........................................................</p><p>(นายกิตติกุล แย้งจันทร์)</p><p>ผู้อำนวยการโรงเรียน</p><p>วันที่ ........../........../..........</p></div></div><p class="foot">จัดทำจากข้อมูลที่บันทึกไว้ใน MINTRA THAI CLASS · พิมพ์หรือเลือก “บันทึกเป็น PDF” จากหน้าต่างพิมพ์</p><script>window.onload=()=>setTimeout(()=>window.print(),500)<\/script></main></body></html>`);w.document.close();
 }
 function bindPage(){
